@@ -1,5 +1,7 @@
 import React from 'react';
 import { HashRouter as Router, Route, Routes } from 'react-router-dom'; // Use HashRouter for deep linking
+
+
 import Navbar from './Navbar';
 import HeroSection from './HeroSection';
 import EducationSection from './EducationSection';
