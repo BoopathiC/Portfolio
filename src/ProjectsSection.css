@@ -1,0 +1,230 @@
+.projects-section {
+    background-color: rgb(255, 255, 255);
+    /* background-image: url('./public/hero.svg'); Optional background image */
+    background-repeat: no-repeat;
+    min-height: 100vh;
+    width: 96vw;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 50px 20px;
+    padding-top: 100px; /* Adjust padding to push content below fixed navbar */
+    position: relative;
+    z-index: 1;
+}
+
+.projects-container {
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+/* Header for the projects section */
+.projects-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    width: 100%;
+    position: relative;
+    z-index: 5;
+}
+
+.projects-header .heading-container {
+    flex: 2;
+    text-align: left;
+    padding-left: 20px;
+}
+
+.projects-header h1 {
+    font-size: 2.5rem;
+    color: rgb(0, 0, 0);
+    margin-bottom: 20px;
+}
+
+.projects-header h2 {
+    font-size: 1.75rem;
+   color: #6f96b1;
+
+    font-weight: 500;
+    margin-bottom: 20px;
+}
+
+.projects-header p {
+    font-size: 1rem;
+    color: rgb(0, 0, 0);
+    max-width: 900px;
+    line-height: 1.6;
+    margin-bottom: 100px;
+}
+
+/* Image container */
+.projects-header .image-container {
+    flex: 1;
+    max-width: 40%;
+    display: flex;
+    justify-content: center;
+    position: relative;
+}
+
+.projects-header .image-container img {
+    width: 100%;
+    max-width: 800px;
+    max-height: 700px;
+    border-radius: 80px;
+    height: 100%;
+    transition: width 0.3s ease;
+
+    pointer-events: none;
+}
+
+/* Projects Details */
+.projects-details {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.projects-details details {
+    width: 100%;
+    padding: 10px;
+    background: rgb(255, 255, 255);
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.graphics-design-box, .web-development-box, .uiux-project-box {
+    display: flex;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.project-left {
+    flex: 1;
+    color: rgb(0, 0, 0);
+}
+
+.project-date {
+    font-size: 0.85rem;
+    color: rgb(0, 0, 0);
+    margin-bottom: 5px;
+}
+
+.project-location {
+    color: rgb(0, 0, 0);
+    font-size: 0.85rem;
+}
+
+.project-right {
+    flex: 2;
+    color: rgb(0, 0, 0);
+}
+
+.project-info h3 {
+    font-size: 1.25rem;
+    color: #000000;
+    margin-bottom: 10px;
+}
+
+.project-info p {
+    font-size: 1rem;
+    color: rgb(0, 0, 0);
+    line-height: 1.6;
+}
+
+.image-gallery img {
+    width: 100%;
+    max-width: 150px;
+    margin: 10px;
+    border-radius: 8px;
+    transition: transform 0.3s ease;
+}
+
+.image-gallery img:hover {
+    transform: scale(1.05);
+}
+
+/* Summary styles */
+summary {
+    font-size: 1.25rem;
+    font-weight: bold;
+    cursor: pointer;
+    color: #000000;
+}
+
+summary:hover {
+    color: #e5e5e5;
+}
+
+/* To ensure images scale properly on smaller screens */
+@media (max-width: 768px) {
+    .projects-header {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .projects-header .image-container {
+        max-width: 100%;
+        margin-top: 20px;
+    }
+
+    .graphics-design-box, .web-development-box, .uiux-project-box {
+        flex-direction: column;
+    }
+
+    .project-left, .project-right {
+        flex: 1;
+        text-align: center;
+    }
+}
+/* Popup for the image */
+.image-popup {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(255, 255, 255, 0.7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000; /* Ensures the popup is above other content */
+}
+
+/* Popup content box */
+.image-popup-content {
+    position: relative;
+    background: white;
+    margin-top: 115px;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    max-width: 90%;  /* Prevents it from being too wide */
+    max-height: 80vh;
+    overflow: hidden;
+}
+
+/* Image inside the popup */
+.image-popup-content img {
+    width: 100%;
+    height: auto;
+    max-height: 80vh;  /* Makes sure the image fits inside the popup */
+    object-fit: contain;
+}
+
+/* Close button */
+.close-button {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: transparent;
+    border: none;
+    color: rgb(0, 0, 0);
+    font-size: 1.5rem;
+    cursor: pointer;
+    z-index: 1001;  /* Ensures the close button is above the image */
+}
+
+.close-button:hover {
+    color: #e5e5e5;
+}
